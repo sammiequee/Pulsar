@@ -31,6 +31,12 @@ void LaunchSoftware() { //If dolphin, restarts game, else launches Riivo->HBC->O
         SystemManager::Shutdown();
         return;
     }
+	result = IO::OpenFix("/title/00010001/4c505258/content/title.tmd\0", IOS::MODE_NONE); //LPRX
+    if(result >= 0) {
+        ISFS::Close(result);
+         OS::LaunchTitle(0x00010001, 0x4c505258);
+        return;
+    }
 	result = IO::OpenFix("/title/00010001/52494956/content/title.tmd\0", IOS::MODE_NONE); //Riivo
     if(result >= 0) {
         ISFS::Close(result);

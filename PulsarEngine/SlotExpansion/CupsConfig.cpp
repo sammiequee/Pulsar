@@ -80,6 +80,7 @@ void CupsConfig::GetTrackGhostFolder(char* dest, PulsarId pulsarId) const {
 
 void CupsConfig::ToggleCTs(bool enabled) {
     u32 count;
+	u32 gamemode = RaceData::sInstance->racesScenario.settings.gamemode;
     if(!enabled) {
         if(lastSelectedCup > 7) {
             hasRegs = true;
@@ -91,7 +92,12 @@ void CupsConfig::ToggleCTs(bool enabled) {
     }
     else {
         count = definedCTsCupCount;
-        hasRegs = regsMode > 0;
+		hasRegs = regsMode > 0;
+		//if(Settings::Mgr::GetSettingValue(Settings::SETTINGSTYPE_MENU, SETTINGMENU_RADIO_REGS) == MENUSETTING_REGS_ENABLED) {
+		//	hasRegs = true;
+		//} else {
+		//	hasRegs = regsMode > 0;
+		//}
     }
     ctsCupCount = count;
 }
@@ -107,11 +113,18 @@ PulsarId CupsConfig::RandomizeTrack(Random* random) const {
         random = &rand;
     }
     u32 pulsarId;
-    if(this->HasRegs()) {
-        pulsarId = random->NextLimited(this->GetCtsTrackCount() + 32);
-        if(pulsarId > 31) pulsarId += (0x100 - 32);
+    pulsarId = random->NextLimited(this->GetCtsTrackCount()) + 0x100;
+    return static_cast<PulsarId>(pulsarId);
+}
+
+PulsarId CupsConfig::RandomizeTrackReg(Random* random) const {
+    Random rand;
+    if(random == nullptr) {
+        random = &rand;
     }
-    else pulsarId = random->NextLimited(this->GetCtsTrackCount()) + 0x100;
+    u32 pulsarId;
+    pulsarId = random->NextLimited(this->GetCtsTrackCount() + 32);
+    if(pulsarId > 31) pulsarId += (0x100 - 32);
     return static_cast<PulsarId>(pulsarId);
 }
 

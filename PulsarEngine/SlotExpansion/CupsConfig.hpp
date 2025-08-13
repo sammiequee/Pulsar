@@ -92,6 +92,7 @@ public:
     void SaveSelectedCourse(const PushButton& courseButton);
     PulsarCupId GetNextCupId(PulsarCupId cupId, s32 direction) const;
     PulsarId RandomizeTrack(Random* random = nullptr) const;
+	PulsarId RandomizeTrackReg(Random* random = nullptr) const;
     static bool IsRegsSituation();
 
     //Reg Check

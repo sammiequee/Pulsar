@@ -6,6 +6,7 @@
 #include <MarioKartWii/UI/Page/Menu/CourseSelect.hpp>
 #include <MarioKartWii/UI/Page/Other/Votes.hpp>
 #include <MarioKartWii/GlobalFunctions.hpp>
+#include <Settings/Settings.hpp>
 #include <SlotExpansion/CupsConfig.hpp>
 
 namespace Pulsar {
@@ -108,7 +109,11 @@ static void VSRaceRandomFix(SectionParams* m98) { //properly randomizes tracks a
     bool isRepeat;
     for(int i = 0; i < 32; ++i) {
         do {
-            id = cupsConfig->RandomizeTrack(&random);
+			if(Settings::Mgr::GetSettingValue(Settings::SETTINGSTYPE_MENU, SETTINGMENU_RADIO_REGS) == MENUSETTING_REGS_ENABLED) {
+				id = cupsConfig->RandomizeTrackReg(&random);
+			} else {
+				id = cupsConfig->RandomizeTrack(&random);
+			}
             isRepeat = false;
             for(int j = 0; j < i; ++j) {
                 if(m98->vsTracks[j] == id) {

@@ -39,25 +39,22 @@ static void BattleGlitchEnable() {
 }
 RaceLoadHook BattleGlitch(BattleGlitchEnable);
 
-kmWrite32(0x8085C914, 0x38000000); //times at the end of races in VS
-static void DisplayTimesInsteadOfNames(CtrlRaceResult& result, u8 id) {
-    result.FillFinishTime(id);
-}
-kmCall(0x8085d460, DisplayTimesInsteadOfNames); //for WWs
+//kmWrite32(0x8085C914, 0x38000000); //times at the end of races in VS
+//static void DisplayTimesInsteadOfNames(CtrlRaceResult& result, u8 id) {
+//    result.FillFinishTime(id);
+//}
+//kmCall(0x8085d460, DisplayTimesInsteadOfNames); //for WWs
 
 //don't hide position tracker (MrBean35000vr)
 kmWrite32(0x807F4DB8, 0x38000001);
 
 //Draggable blue shells
 static void DraggableBlueShells(Item::PlayerObj& sub) {
-    if(Settings::Mgr::GetSettingValue(Settings::SETTINGSTYPE_RACE, SETTINGRACE_RADIO_BLUES) == RACESETTING_DRAGGABLE_BLUES_DISABLED) {
+    if(Settings::Mgr::GetSettingValue(Settings::SETTINGSTYPE_RACE, SETTINGRACE_RADIO_BLUES) == RACESETTING_DRAGGABLE_BLUES_DISABLED || CupsConfig::IsRegsSituation()) {
         sub.isNotDragged = true;
     }
 }
 kmBranch(0x807ae8ac, DraggableBlueShells);
-
-//Coloured Minimap
-kmWrite32(0x807DFC24, 0x60000000);
 
 //No Team Invincibility
 kmWrite32(0x8056fd24, 0x38000000); //KartCollision::CheckKartCollision()
@@ -72,26 +69,26 @@ kmWrite32(0x807f18c8, 0x38000000); //TC alert
 
 
 //CtrlItemWindow
-kmWrite24(0x808A9C16, 'PUL'); //item_window_new -> item_window_PUL
+//kmWrite24(0x808A9C16, 'PUL'); //item_window_new -> item_window_PUL
 
-const char* ChangeItemWindowPane(ItemId id, u32 itemCount) {
-    bool feather = Info::IsFeather();
-    bool megaTC = Info::IsMegaTC();
-    const char* paneName;
-    if(id == BLOOPER && feather) {
-        if(itemCount == 2) paneName = "feather_2";
-        else if(itemCount == 3) paneName = "feather_3";
-        else paneName = "feather";
-    }
-    else if(id == THUNDER_CLOUD && megaTC) paneName = "megaTC";
-    else paneName = GetItemIconPaneName(id, itemCount);
-    return paneName;
-}
-kmCall(0x807f3648, ChangeItemWindowPane);
-kmCall(0x807ef168, ChangeItemWindowPane);
-kmCall(0x807ef3e0, ChangeItemWindowPane);
-kmCall(0x807ef444, ChangeItemWindowPane);
+//const char* ChangeItemWindowPane(ItemId id, u32 itemCount) {
+//    bool feather = Info::IsFeather();
+//    bool megaTC = Info::IsMegaTC();
+//    const char* paneName;
+//    if(id == BLOOPER && feather) {
+//        if(itemCount == 2) paneName = "feather_2";
+//        else if(itemCount == 3) paneName = "feather_3";
+//        else paneName = "feather";
+//    }
+//    else if(id == THUNDER_CLOUD && megaTC) paneName = "megaTC";
+//    else paneName = GetItemIconPaneName(id, itemCount);
+//    return paneName;
+//}
+//kmCall(0x807f3648, ChangeItemWindowPane);
+//kmCall(0x807ef168, ChangeItemWindowPane);
+//kmCall(0x807ef3e0, ChangeItemWindowPane);
+//kmCall(0x807ef444, ChangeItemWindowPane);
 
-kmWrite24(0x808A9FF3, 'PUL');
+//kmWrite24(0x808A9FF3, 'PUL');
 }//namespace Race
 }//namespace Pulsar
