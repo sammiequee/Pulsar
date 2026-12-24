@@ -8,11 +8,6 @@ Core:
 - Up to four time-trial modes (150cc, 150cc feather, 200cc and 200cc feather)
 - Ghost saving on all tracks and all four modes (on the SD on console and on the NAND on dolphin)
 - Support for staff ghosts should the creator make them
-- KO mode
-- OnlineTT mode
-- LEX support
-- [XPF support](https://github.com/Gabriela-Orzechowska/LE-CODE-XPF) (from Gabriela)
-- [USB GCN Support](https://github.com/Gabriela-Orzechowska/MKW-Cosmos/blob/main/code/System/WUP028.hpp) (from Gabriela)
 
 
 UI:
@@ -50,9 +45,3 @@ Network:
 
 Credits:
 - Treeki for [Kamek](https://github.com/Treeki/Kamek/tree/master). The engine has been ever so slightly modified to create a new output format which combines the usual 4 binaries. 
-
-# Yosh's Track Pack DX
-
-Hello, I am very stupid. I do not really use GitHub, but here is the source code for YTPDX v3.
-
-Thank you to Optllizer for the OptPack source code. I would also like to thank the Retro Rewind & Insane Kart Wii team for the source codes to those mods as well. Most features are not from those mods, but I did look at the source codes for reference on how Pulsar works.

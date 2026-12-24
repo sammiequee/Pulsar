@@ -7,7 +7,6 @@
 //Extends WFCMainMenu to add a settings button
 namespace Pulsar {
 namespace UI {
-
 class ExpWFCMain : public Pages::WFCMainMenu {
 public:
     ExpWFCMain() {
@@ -22,28 +21,7 @@ private:
     PtmfHolder_2A<ExpWFCMain, void, PushButton&, u32> onSettingsClick;
     PushButton settingsButton;
 public:
-    PulPageId topSettingsPage;
-};
-
-class ExpWFCModeSel : public Pages::WFCModeSelect {
-public:
-    ExpWFCModeSel() : lastClickedButton(0), region(0xA) {
-        this->onButtonSelectHandler.ptmf = &ExpWFCModeSel::OnModeButtonSelect;
-        this->onModeButtonClickHandler.ptmf = &ExpWFCModeSel::OnModeButtonClick;
-    }
-    void OnInit() override;
-    // void BeforeControlUpdate() override;
-    static void InitButton(ExpWFCModeSel& self);
-    static void OnActivatePatch();
-    static void ClearModeContexts();
-public:
-    void OnModeButtonSelect(PushButton& modeButton, u32 hudSlotId); //8064c718
-    void OnModeButtonClick(PushButton& PushButton, u32 r5);
-
-    PushButton ottButton;
-    u32 lastClickedButton;
-    u32 region;
-    static const u32 ottButtonId = 4;
+    PageId topSettingsPage;
 };
 }//namespace UI
 }//namespace Pulsar
